@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#F6F8F5] text-gray-800">
+
+    <div class="min-h-screen flex">
+
+        <!-- SIDEBAR -->
+        <aside class="hidden md:flex w-64 bg-[#183D30] text-white flex-col p-6">
+
+            <h1 class="text-2xl font-bold mb-10">FloraDesk</h1>
+
+            <nav class="space-y-2">
+
+                <a href="#" class="flex items-center gap-3 bg-[#35664D] p-3 rounded-xl">
+                    Dashboard
+                </a>
+
+                <a href="#plants" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#35664D]">
+                    Inventory
+                </a>
+
+                <a href="#plants" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#35664D]">
+                    Gestion des plantes
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 p-5 md:p-8">
+
+            <!-- HEADER -->
+            <header class="flex flex-col sm:flex-row justify-between gap-4 mb-8">
+
+                <div>
+                    <h2 class="text-2xl font-bold">Dashboard</h2>
+                    <p class="text-gray-500 text-sm mt-1">
+                        Bienvenue dans votre espace de gestion.
+                    </p>
+                </div>
+
+                <input
+                    id="chercheplantes"
+                    type="search"
+                    placeholder="Rechercher..."
+                    class="w-full sm:w-56 px-4 py-2.5 rounded-xl border border-gray-200 bg-white outline-none focus:ring-2 focus:ring-green-600"
+                >
+
+            </header>
+
+            <!-- KPI CARDS -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-8">
+
+                <article class="bg-white p-5 rounded-2xl border border-gray-100">
+                    <p class="text-gray-500 text-sm">Total références</p>
+                    <h3 id="total-references" class="text-3xl font-bold mt-3"></h3>
+                    <p class="text-green-600 text-sm mt-2">Plantes enregistrées</p>
+                </article>
+
+                <article class="bg-white p-5 rounded-2xl border border-gray-100">
+                    <p class="text-gray-500 text-sm">Quantité totale</p>
+                    <h3 id="total-quantity" class="text-3xl font-bold mt-3"></h3>
+                    <p class="text-green-600 text-sm mt-2">Unités en stock</p>
+                </article>
+
+                <article class="bg-white p-5 rounded-2xl border border-gray-100">
+                    <p class="text-gray-500 text-sm">Valeur du stock</p>
+                    <h3 id="total-value" class="text-3xl font-bold mt-3"></h3>
+                    <p class="text-green-600 text-sm mt-2">Valeur financière</p>
+                </article>
+
+            </section>
+
+            <!-- PLANTS SECTION -->
+            <section id="plants">
+
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 mb-5">
+
+                    <div>
+                        <h3 class="text-xl font-bold">Nos plantes</h3>
+                        <p class="text-sm text-gray-500 mt-1">
+                            Aperçu de votre inventaire
+                        </p>
+                    </div>
+
+                    <!-- CATEGORY FILTER -->
+                    <select id="filter-container"
+                        class="bg-green-400 text-white px-3 rounded-xl text-sm hover:bg-green-800 py-2">
+
+                        <option value="">Toutes les catégories</option>
+
+                    </select>
+
+                    <!-- SORT -->
+                    <select id="Tri-plantes"
+                        class="bg-green-400 text-white px-3 rounded-xl text-sm hover:bg-green-800 py-2">
+
+                        <option value="normal">Normal order</option>
+                        <option value="A-Z">A-Z</option>
+                        <option value="Z-A">Z-A</option>
+                        <option value="price-croissant">Prix croissant</option>
+                        <option value="price-decroissant">Prix décroissant</option>
+                        <option value="QuantitéC">Quantité Croissant</option>
+                        <option value="QuantitéD">Quantité Decroissant</option>
+
+                    </select>
+
+                    <button
+                    id="ajouter"
+                        class="bg-green-400 text-white px-4 py-2.5 rounded-xl text-sm hover:bg-green-800">
+                        + Ajouter
+                    </button>
+
+                </div>
+
+                <!-- PLANTS -->
+                <div id="plants-container"
+                    class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                   
+
+                </div>
+
+                <!-- SHOW MORE / LESS -->
+                <div class="flex justify-end py-4">
+
+                    <select id="vois"
+                        class="bg-green-400 text-white px-3 rounded-xl text-sm hover:bg-green-800 py-2">
+
+                        <option value="voismois">Voir moins</option>
+                        <option value="voistout">Voir tout</option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>
