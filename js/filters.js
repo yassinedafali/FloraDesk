@@ -130,6 +130,7 @@ export function filteres(plantes, affichage, vois) {
                 }
             }
         }    
+        
                 
 
          

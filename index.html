@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-[#F6F8F5] text-gray-800">
+<body class="bg-[#F6F8F5] text-gray-800 ">
 
     <div class="min-h-screen flex">
 
@@ -122,6 +122,142 @@
                     </button>
 
                 </div>
+
+<!-- Modal Ajouter une plante -->
+<div id="modal"
+  class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 fixed">
+
+  <div class="bg-green-200 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 relative shadow-xl">
+
+    <!-- Close button -->
+    <button id="close-modal" type="button"
+      class="absolute top-4 right-5 text-2xl text-gray-500 hover:text-red-500 transition">
+      &times;
+    </button>
+
+    <!-- Form section -->
+    <section id="ajouter-containare" class="w-full">
+
+      <!-- Title -->
+      <div class="mb-5 border-b border-gray-100 pb-4">
+        <h1 class="text-2xl font-semibold text-gray-800">
+          Ajouter une plante
+        </h1>
+        <p class="text-sm text-gray-500 mt-1">
+          Remplissez les informations de la nouvelle plante.
+        </p>
+      </div>
+
+      <!-- Inputs -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Name -->
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+            Nom
+          </label>
+          <input type="text" id="name"
+            placeholder="Ex : Monstera"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+          <small id="erour-name" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+        <!-- Scientific Name -->
+        <div>
+          <label for="scientificName" class="block text-sm font-medium text-gray-700 mb-2">
+            Nom scientifique
+          </label>
+          <input type="text" id="scientificName"
+            placeholder="Ex : Monstera deliciosa"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition ">
+          <small id="erour-scientificName" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label for="category" class="block text-sm font-medium text-gray-700 mb-2">
+            Catégorie
+          </label>
+          <input type="text" id="category"
+            placeholder="Ex : Plante d'intérieur"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+          <small id="erour-category" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+        <!-- Exposition -->
+        <div>
+          <label for="exposition" class="block text-sm font-medium text-gray-700 mb-2">
+            Exposition
+          </label>
+          <input type="text" id="exposition"
+            placeholder="Ex : Lumière indirecte"
+            class="w-full px-2 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+          <small id="erour-exposition" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+        <!-- Watering -->
+        <div>
+          <label for="watering" class="block text-sm font-medium text-gray-700 mb-2">
+            Watering
+          </label>
+          <input type="text" id="watering"
+            placeholder="Ex : 2 fois par semaine"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+          <small id="erour-watering" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+        <!-- Quantity -->
+        <div>
+          <label for="quantity" class="block text-sm font-medium text-gray-700 mb-2">
+            Quantité
+          </label>
+          <input type="number" id="quantity"
+            placeholder="Ex : 20"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+          <small id="erour-quantity" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+        <!-- Price -->
+        <div>
+          <label for="price" class="block text-sm font-medium text-gray-700 mb-2">
+            Prix (DH)
+          </label>
+          <input type="number" id="price"
+            placeholder="Ex : 45"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+          <small id="erour-price" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+        <!-- Image -->
+        <div>
+          <label for="image" class="block text-sm font-medium text-gray-700 mb-2">
+            URL de l'image
+          </label>
+          <input type="url" id="image"
+            placeholder="https://example.com/image.jpg"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+          <small id="erour-image" class="text-red-500 text-xs mt-1 block"></small>
+        </div>
+
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-3 mt-8 pt-5 border-t border-gray-100">
+
+  
+
+        <button type="button" id="add-plant"
+          class="px-5 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800 transition">
+          Ajouter
+        </button>
+
+      </div>
+
+    </section>
+  </div>
+</div>
+
+
 
                 <!-- PLANTS -->
                 <div id="plants-container"

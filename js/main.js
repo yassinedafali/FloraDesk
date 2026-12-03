@@ -1,7 +1,7 @@
 import { getPlants } from "./plants.js";
 import { filteres } from "./filters.js";
 import { total } from "./dashboard.js";
-import { showcontext } from "./crud.js";
+import { initModal } from "./crud.js";
 
 
 const container = document.getElementById("plants-container");
@@ -77,7 +77,7 @@ async function init() {
 
     filteres(plantes, affichage, vois);
 total(plantes)
-showcontext()
+initModal()
 }
 
 init();
