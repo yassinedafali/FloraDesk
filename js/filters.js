@@ -29,6 +29,7 @@ export function filteres(plantes, affichage, vois) {
         let value = filter.value;
 
         // Recherche + catégorie
+
         let resultats = plantes.filter(e => {
 
             let matchSearch =
@@ -38,7 +39,12 @@ export function filteres(plantes, affichage, vois) {
             let matchCategory =
                 value === "" || value === e.category;
 
+
+
             return matchSearch && matchCategory;
+
+
+            
         });
 
         // Tri
