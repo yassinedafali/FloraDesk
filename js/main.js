@@ -68,16 +68,14 @@ async function init() {
     const plantes = await getPlants();
     console.log("Plantes chargées :", plantes);
 
-    if (!Array.isArray(plantes)) {
-        console.error("Les données ne sont pas un tableau !");
-        return;
-    }
+
 
     affichage(5, plantes);
 
     filteres(plantes, affichage, vois);
 total(plantes)
-initModal()
+initModal(plantes, affichage, total);
+filteres(plantes,affichage,vois)
 }
 
 init();
