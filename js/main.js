@@ -2,6 +2,7 @@ import { getPlants } from "./plants.js";
 import { filteres } from "./filters.js";
 import { total } from "./dashboard.js";
 import { initModal } from "./crud.js";
+import { initMeteo } from "./weather.js";
 
 
 
@@ -16,70 +17,62 @@ export function affichage(end, plantes) {
     for (let i = 0; i < plantes.length; i++) {
 
         if (i > end) break;
+        
 
-        container.innerHTML += `
-    <div class="flex flex-col bg-green-50 border border-green-200 rounded-2xl
-                overflow-hidden shadow-sm hover:shadow-lg transition duration-300">
 
-        <!-- Image -->
-        <div class="w-full h-48 sm:h-56 lg:h-64 overflow-hidden">
-            <img
-                src="${plantes[i].image || ""}"
-                alt="${plantes[i].name || "Plante"}"
-                class="w-full h-full object-cover hover:scale-105 transition duration-300">
-        </div>
 
-        <!-- Informations -->
-        <div class="flex flex-col gap-3 p-4 flex-1">
+container.innerHTML += `
+    <div class="flex flex-col h-full w-full min-w-0
+                gap-2 p-3 bg-green-300 rounded-xl"
+         data-id="${plantes[i].id}">
 
-            <!-- Name and category -->
-            <div>
-                <h2 class="text-lg sm:text-xl font-semibold text-green-950">
+        <img
+            src="${plantes[i].image || ""}"
+            alt="${plantes[i].name || "Plante"}"
+            class="w-full h-52 sm:h-56 lg:h-60 object-cover rounded-lg">
+          
+            ${plantes[i].quantity<=5 ?`<h1 class="text-red-600 text-xl"> Stock Limité<i class="fa-solid fa-triangle-exclamation"></i></h1>`:"" }
+
+
+
+        <div class="flex flex-col flex-1 px-2 py-2">
+
+            <div class="min-h-16">
+                <h2 class="text-lg font-medium break-words">
                     ${plantes[i].name}
                 </h2>
 
-                <h3 class="text-sm text-green-700">
+                <h3 class="text-sm">
                     ${plantes[i].category}
                 </h3>
             </div>
 
-            <!-- Price -->
-            <div class="flex justify-between items-center">
-                <span class=" text-gray-600">Prix</span>
-
-                <span class="font-bold text-lg">
-                    ${plantes[i].price} DH
-                </span>
+            <div class="italic text-lg mt-2">
+                ${plantes[i].price} DH
             </div>
 
-            <!-- Quantity -->
-            <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-600">Quantity</span>
-
-                <span class="font-semibold text-gray-800">
-                    ${plantes[i].quantity}
-                </span>
+            <div class="text-lg px-1 py-3">
+                Quantity ${plantes[i].quantity}
             </div>
 
-            <!-- Buttons -->
-            <div class="flex flex-col sm:flex-row gap-2 mt-auto pt-3">
+            <div class="flex flex-col sm:flex-row gap-2 mt-auto pt-2">
 
                 <button
                     type="button"
-                    class="modifier flex-1 text-white bg-green-600
-                           hover:bg-green-700 px-4 py-2.5 rounded-xl
-                           transition duration-200"
+                    class="modifier flex-1 text-white px-2 py-2
+                           bg-green-500 hover:bg-green-800
+                           rounded-xl cursor-pointer"
                     data-id="${plantes[i].id}">
                     Modifier
                 </button>
 
                 <button
                     type="button"
-                    class="annuler flex-1 text-white bg-red-500
-                           hover:bg-red-600 px-4 py-2.5 rounded-xl
-                           transition duration-200"
+                    class="annuler flex-1 text-white px-2 py-2
+                           bg-red-500 hover:bg-red-800
+                           rounded-xl cursor-pointer"
                     data-id="${plantes[i].id}">
-                    Supprimer
+                    Annuler
                 </button>
 
             </div>
@@ -87,6 +80,8 @@ export function affichage(end, plantes) {
         </div>
     </div>
 `;
+
+
     }
 
     if (plantes.length === 0) {
@@ -105,13 +100,13 @@ async function init() {
    let plantes = await getPlants();
     console.log("Plantes chargées :", plantes);
 
-
-
     affichage(5, plantes);
 
 
     filteres(plantes, affichage, vois);
 total(plantes)
+
+initMeteo();
 initModal(plantes, affichage, total);
 
 }
