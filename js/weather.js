@@ -7,6 +7,7 @@ const temperature = document.querySelector("#meteodegri");
 const vent = document.querySelector("#metoeventre");
 const precipitation = document.querySelector("#meteo-precipitation");
 
+// Message
 const message = document.createElement("p");
 message.className = "text-sm mt-3 text-center";
 
@@ -14,37 +15,31 @@ if (btnMeteo) {
     btnMeteo.parentElement.insertAdjacentElement("afterend", message);
 }
 
-// 1. Description météo
-function getWeatherDescription(code) {
-    const descriptions = {
-        0: "Ciel dégagé ☀️",
-        1: "Principalement dégagé 🌤️",
-        2: "Partiellement nuageux ⛅",
-        3: "Couvert ☁️",
-        45: "Brouillard 🌫️",
-        48: "Brouillard givrant 🌫️",
-        51: "Bruine légère 🌦️",
-        53: "Bruine modérée 🌦️",
-        55: "Bruine intense 🌧️",
-        61: "Pluie légère 🌧️",
-        63: "Pluie modérée 🌧️",
-        65: "Pluie forte 🌧️",
-        71: "Neige légère ❄️",
-        73: "Neige modérée ❄️",
-        75: "Neige forte ❄️",
-        80: "Averses légères 🌦️",
-        81: "Averses modérées 🌧️",
-        82: "Averses fortes 🌧️",
-        95: "Orage ⛈️"
-    };
-
-    return descriptions[code] || "Conditions météo inconnues";
+// 1. Réinitialiser les données affichées
+function resetMeteo() {
+    nomVille.textContent = "--";
+    temperature.textContent = "-- °C";
+    vent.textContent = "-- km/h";
+    precipitation.textContent = "-- %";
 }
 
 // 2. Conseil pour les plantes
-function getPlantAdvice(temp, rain) {
-    if (rain > 0) {
-        return "Pluie prévue : vérifiez l'humidité du sol avant l'arrosage.";
+function getPlantAdvice(probability, temp) {
+
+    if (probability > 80) {
+        return "Pluie très probable. Suspendez l'arrosage et protégez les jeunes plants sensibles.";
+    }
+
+    if (probability > 60) {
+        return "Forte probabilité de pluie. Évitez l'arrosage automatique et vérifiez le drainage.";
+    }
+
+    if (probability > 40) {
+        return "Pluie possible. Réduisez l'arrosage et surveillez l'humidité du sol.";
+    }
+
+    if (probability > 20) {
+        return "Risque faible à modéré. Continuez l'arrosage habituel selon les besoins des plantes.";
     }
 
     if (temp >= 30) {
@@ -55,15 +50,21 @@ function getPlantAdvice(temp, rain) {
         return "Température basse : protégez les plantes sensibles au froid.";
     }
 
-    return "Conditions favorables : continuez l'entretien habituel.";
+    return "Faible risque de pluie. Conditions favorables : continuez l'entretien habituel.";
 }
 
 // 3. Récupérer la météo
 async function getMeteo(ville) {
+
     try {
+
+        // Loading
         message.textContent = "Chargement de la météo...";
+        message.className = "text-sm mt-3 text-center text-blue-600";
+
         btnMeteo.disabled = true;
 
+        // Géolocalisation de la ville
         const geoResponse = await fetch(
             `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&format=json`
         );
@@ -75,14 +76,16 @@ async function getMeteo(ville) {
         const geoData = await geoResponse.json();
 
         if (!geoData.results || geoData.results.length === 0) {
-            throw new Error("Ville introuvable.");
+            throw new Error("Ville introuvable. Vérifiez le nom de la ville.");
         }
 
         const city = geoData.results[0];
+
         const { latitude, longitude, name, country } = city;
 
+        // Récupération de la météo
         const weatherResponse = await fetch(
-            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m,weather_code&timezone=auto`
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,weather_code&hourly=precipitation_probability&timezone=auto`
         );
 
         if (!weatherResponse.ok) {
@@ -90,48 +93,87 @@ async function getMeteo(ville) {
         }
 
         const weatherData = await weatherResponse.json();
-        const current = weatherData.current;
 
+        const current = weatherData.current;
+        const hourly = weatherData.hourly;
+
+        if (!current || !hourly) {
+            throw new Error("Les données météo sont indisponibles.");
+        }
+
+        // Trouver la probabilité de pluie de l'heure actuelle
+        const heureActuelle = current.time.slice(0, 13);
+
+        const index = hourly.time.findIndex(time =>
+            time.startsWith(heureActuelle)
+        );
+
+        if (index === -1) {
+            throw new Error("Impossible de récupérer les précipitations.");
+        }
+
+        const probability = hourly.precipitation_probability[index];
+
+        // Afficher les données
         nomVille.textContent = `${name}, ${country}`;
         temperature.textContent = `${current.temperature_2m} °C`;
         vent.textContent = `${current.wind_speed_10m} km/h`;
-        precipitation.textContent = `${current.precipitation} mm`;
+        precipitation.textContent = `${probability} %`;
 
-        message.textContent =
-            `${getWeatherDescription(current.weather_code)} — ${getPlantAdvice(
-                current.temperature_2m,
-                current.precipitation
-            )}`;
+        // Conseil
+        message.textContent = getPlantAdvice(
+            probability,
+            current.temperature_2m
+        );
 
         message.className = "text-sm mt-3 text-center text-green-700";
 
     } catch (error) {
+
         message.textContent = error.message;
         message.className = "text-sm mt-3 text-center text-red-600";
 
+        resetMeteo();
+
     } finally {
+
+        // Fin du chargement
         btnMeteo.disabled = false;
+
     }
 }
 
-// 4. Initialiser météo
+// 4. Initialiser la météo
 export function initMeteo() {
+
     if (!inputVille || !btnMeteo) return;
 
+    // Recherche avec le bouton
     btnMeteo.addEventListener("click", () => {
+
         const ville = inputVille.value.trim();
 
         if (!ville) {
+
             message.textContent = "Veuillez saisir une ville.";
+            message.className = "text-sm mt-3 text-center text-red-600";
+
+            resetMeteo();
+
             return;
         }
 
         getMeteo(ville);
+
     });
 
+    // Recherche avec Enter
     inputVille.addEventListener("keydown", (event) => {
+
         if (event.key === "Enter") {
             btnMeteo.click();
         }
+
     });
+
 }
