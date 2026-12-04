@@ -107,7 +107,7 @@ function validerInputs() {
         valide = false;
     }
 
-    if (!regex.scientificName.test(scientificName.value.trim())) {
+    if (!regex.scientificName.test(scientificName.value.trim()) ||scientificName.value.trim() === "") {
         erourscientificName.textContent = "Nom scientifique invalide";
         valide = false;
     }

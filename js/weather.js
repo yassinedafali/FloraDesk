@@ -126,7 +126,7 @@ async function getMeteo(ville) {
             current.temperature_2m
         );
 
-        message.className = "text-sm mt-3 text-center text-green-700";
+        message.className = " py-7 text-lg mt-3 text-center text-green-700 font-bold";
 
     } catch (error) {
 
