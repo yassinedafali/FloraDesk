@@ -216,6 +216,9 @@ function ajouterPlante(e) {
 
 function modifierPlante() {
 
+
+    
+
     container.addEventListener("click", (e) => {
 
         const bouton = e.target.closest(".modifier");
